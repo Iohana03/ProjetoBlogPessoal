@@ -1,22 +1,27 @@
 package com.example.blogpessoal.model;
 
-
+//Importa a classe LocalDateTime para trabalhar com data e hora
 import java.time.LocalDateTime;
-
+//Importa a anotação do Hibernate que atualiza automaticamente a data
 import org.hibernate.annotations.UpdateTimestamp;
-
+//Importações das anotações do Jakarta Persistence (JPA)
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+//Importações das validações 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-//Anotações: Aletar ou definir comportamentos
+//=======================================================
+//ANOTAÇÕES:
+//As anotações servem para definir comportamentos na classe,
+//nos atributos e no banco de dados.
+//=======================================================
 
 @Entity  //Definindo a classe postagem vai se tornar uma tabela
-@Table(name = "tb_postagens") // Definir o nome da tabela seguindo a nossa nomennclatura
+@Table(name = "tb_postagens") // Definir o nome da tabela seguindo a nossa nomenclatura
 public class Postagem {
 
 	@Id // Define a chave primaria
@@ -33,6 +38,15 @@ public class Postagem {
 	
 	@UpdateTimestamp //BD preenche esse campo e o atualiza
 	private LocalDateTime data;
+	
+	// =======================================================
+	// GETTERS E SETTERS
+	// =======================================================
+	// Métodos responsáveis por acessar e alterar os atributos
+	// da classe.
+	// Getter = retorna valor
+	// Setter = altera valor
+
 
 	public Long getId() {
 		return id;
