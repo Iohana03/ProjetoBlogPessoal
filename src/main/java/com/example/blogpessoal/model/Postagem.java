@@ -2,13 +2,18 @@ package com.example.blogpessoal.model;
 
 //Importa a classe LocalDateTime para trabalhar com data e hora
 import java.time.LocalDateTime;
+
 //Importa a anotação do Hibernate que atualiza automaticamente a data
 import org.hibernate.annotations.UpdateTimestamp;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 //Importações das anotações do Jakarta Persistence (JPA)
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 //Importações das validações 
 import jakarta.validation.constraints.NotBlank;
@@ -38,6 +43,10 @@ public class Postagem {
 	
 	@UpdateTimestamp //BD preenche esse campo e o atualiza
 	private LocalDateTime data;
+	
+	@ManyToOne
+	@JsonIgnoreProperties("postagem")
+	private Tema tema;
 	
 	// =======================================================
 	// GETTERS E SETTERS
@@ -74,6 +83,15 @@ public class Postagem {
 
 	public LocalDateTime getData() {
 		return data;
+	}
+	
+
+	public Tema getTema() {
+		return tema;
+	}
+
+	public void setTema(Tema tema) {
+		this.tema = tema;
 	}
 
 	public void setData(LocalDateTime data) {
